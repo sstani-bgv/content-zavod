@@ -45,7 +45,7 @@ ffmpeg -i in.mp4 -filter_complex \
 
 ```bash
 # проход 1: замер
-ffmpeg -i in.mp4 -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=150,loudnorm=I=-14:TP=-1:LRA=11:print_format=json" -f null -
+ffmpeg -i in.mp4 -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json" -f null -
 # проход 2: подставь measured_* из вывода в loudnorm (linear=true) и запиши файл
 ```
 
@@ -55,11 +55,11 @@ ffmpeg -i in.mp4 -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-18dB:ra
 
 ```bash
 ffmpeg -i voice.wav -i music.mp3 -filter_complex \
-"[1:a]volume=-24dB[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[mc];[0:a][mc]amix=inputs=2:duration=first:normalize=0[a]" \
+"[1:a]volume=-22dB[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[mc];[0:a][mc]amix=inputs=2:duration=first:normalize=0[a]" \
 -map "[a]" mix.wav
 ```
 
-Потом общий `loudnorm` до −14 LUFS. Музыка — только с лицензией.
+Потом общий `loudnorm` до −16 LUFS (п.22a правил монтажа). Музыка — только с лицензией.
 
 ## Превью и финал
 
@@ -74,5 +74,5 @@ ffmpeg -i draft.mp4 -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac 
 
 - **Рассинхрон звука** на длинных записях: у исходника переменный fps. Сначала приведи к постоянному: `-vf fps=30 -af aresample=async=1`.
 - **Щелчки на стыках:** нет кроссфейда или режешь не по тишине.
-- **Слова обрублены:** увеличь запас на границах (раздел 1 правил).
+- **Слова обрублены:** увеличь запас на границах (п.35 правил).
 - **Видео телефона повёрнуто:** `-noautorotate` не нужен, ffmpeg сам учитывает метаданные; если нет — `-vf transpose=1`.
