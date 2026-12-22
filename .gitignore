@@ -1,0 +1,16 @@
+.env
+*.env
+.DS_Store
+__pycache__/
+node_modules/
+.venv/
+*.mp4
+*.mov
+*.wav
+*.mp3
+montage/projects/*
+!montage/projects/.gitkeep
+assets/face/*
+!assets/face/.gitkeep
+youtube/videos/*
+!youtube/videos/_example/
